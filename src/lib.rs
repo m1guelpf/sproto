@@ -1,14 +1,16 @@
-pub fn add(left: u64, right: u64) -> u64 {
-    left + right
-}
+#![doc = include_str!("../README.md")]
 
-#[cfg(test)]
-mod tests {
-    use super::*;
+// pstream must come first so the pmap! macro is available to other modules.
+#[macro_use]
+pub(crate) mod pstream;
 
-    #[test]
-    fn it_works() {
-        let result = add(2, 2);
-        assert_eq!(result, 4);
-    }
-}
+pub mod actions;
+pub(crate) mod channel;
+pub mod client;
+pub(crate) mod error;
+pub(crate) mod frame;
+pub(crate) mod pool;
+
+pub use channel::TlsMode;
+pub use client::Client;
+pub use error::{Error, Result};
